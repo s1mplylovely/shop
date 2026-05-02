@@ -13,7 +13,7 @@ import java.util.List;
 
 public class OrderDAOImpl implements OrderDAO {
 
-    private final CartDAOImpl cartDAO = new CartDAOImpl();
+    private final CartDAO cartDAO = new CartDAOImpl();
 
     @Override
     public boolean createOrder(int userId, List<CartItem> cartItems) {

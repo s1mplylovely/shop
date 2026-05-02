@@ -3,7 +3,7 @@ package com.example.dao;
 import com.example.beans.User;
 
 public interface UserDAO {
-    boolean register(User user);
+    boolean register(String name, String email, String password_hash);
 
     User findByEmail(String email);
 

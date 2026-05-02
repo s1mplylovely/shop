@@ -9,14 +9,13 @@ import java.sql.SQLException;
 
 public class UserDAOImpl implements UserDAO {
     @Override
-    public boolean register(User user) {
-        String sql = "INSERT INTO users (name, email, password_hash, role) VALUES (?, ?, ?, ?)";
+    public boolean register(String name, String email, String password_hash) {
+        String sql = "INSERT INTO users (name, email, password_hash) VALUES (?, ?, ?)";
         try (Connection conn = DBConnection.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
-            pstmt.setString(1, user.getName());
-            pstmt.setString(2, user.getEmail());
-            pstmt.setString(3, user.getPasswordHash());
-            pstmt.setString(4, "USER");
+            pstmt.setString(1, name);
+            pstmt.setString(2, email);
+            pstmt.setString(3, password_hash);
             pstmt.executeUpdate();
             return true;
         } catch (SQLException e) {
