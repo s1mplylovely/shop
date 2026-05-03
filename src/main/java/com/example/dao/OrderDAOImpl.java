@@ -18,10 +18,10 @@ public class OrderDAOImpl implements OrderDAO {
     @Override
     public boolean createOrder(int userId, List<CartItem> cartItems) {
         if (cartItems == null || cartItems.isEmpty()) {
-            throw new IllegalArgumentException("Корзина пуста");
+            return false;
         }
 
-        Double total = cartItems.stream().map(CartItem::getSubtotal).reduce(0.0, Double::sum);
+        double total = cartItems.stream().mapToDouble(CartItem::getSubtotal).sum();
 
         String sql = "INSERT INTO orders (user_id, total) VALUES (?, ?)";
         try (Connection conn = DBConnection.getConnection();
@@ -74,7 +74,7 @@ public class OrderDAOImpl implements OrderDAO {
 
     @Override
     public Order getById(int orderId) {
-        String sql = "SELECT * FROM orders WHERE user_id = ?";
+        String sql = "SELECT * FROM orders WHERE id = ?";
         try (Connection conn = DBConnection.getConnection();
                 PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, orderId);
@@ -112,7 +112,7 @@ public class OrderDAOImpl implements OrderDAO {
         Order o = new Order();
         o.setId(rs.getInt("id"));
         o.setUserId(rs.getInt("user_id"));
-        o.setTotal(rs.getDouble("total_amount"));
+        o.setTotal(rs.getDouble("total"));
         o.setStatus(rs.getString("status"));
         o.setCreatedAt(rs.getTimestamp("created_at"));
         o.setUpdatedAt(rs.getTimestamp("updated_at"));
@@ -125,6 +125,8 @@ public class OrderDAOImpl implements OrderDAO {
         oi.setProductId(rs.getInt("product_id"));
         oi.setQuantity(rs.getInt("quantity"));
         oi.setPriceSnapshot(rs.getDouble("price_snapshot"));
+        oi.setProductName(rs.getString("product_name"));
+        oi.setProductImageUrl(rs.getString("image_url"));
         oi.setCreatedAt(rs.getTimestamp("created_at"));
         return oi;
     }

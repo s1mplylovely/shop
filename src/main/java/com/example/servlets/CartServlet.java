@@ -30,7 +30,7 @@ public class CartServlet extends HttpServlet {
 
         User user = (User) req.getSession().getAttribute("user");
         if (user == null) {
-            resp.sendRedirect(req.getContextPath() + "/login.jsp");
+            resp.sendRedirect(req.getContextPath() + "/auth/login");
             return;
         }
 
@@ -55,7 +55,7 @@ public class CartServlet extends HttpServlet {
 
         User user = (User) req.getSession().getAttribute("user");
         if (user == null) {
-            resp.sendRedirect(req.getContextPath() + "/login.jsp");
+            resp.sendRedirect(req.getContextPath() + "/auth/login");
             return;
         }
 
@@ -101,7 +101,7 @@ public class CartServlet extends HttpServlet {
             if (cartDAO.addOrUpdate(user.getId(), productId, quantity)) {
                 resp.sendRedirect(req.getContextPath() + "/cart");
             } else {
-                resp.sendRedirect(req.getContextPath() + "/catalog?error=1");
+                resp.sendRedirect(req.getContextPath() + "/cart?error=1");
             }
         }
     }

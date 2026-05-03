@@ -61,7 +61,7 @@ public class CartDAOImpl implements CartDAO {
     }
 
     public CartItem getByUserAndProduct(int userId, int productId) {
-        String sql = "SELECT c.* p.name AS product_name, p.price AS product_price, p.image_url, p.stock_quantity " +
+        String sql = "SELECT c.*, p.name AS product_name, p.price AS product_price, p.image_url, p.stock_quantity " +
                 "FROM cart c JOIN products p ON c.product_id = p.id " +
                 "WHERE c.user_id = ? AND c.product_id = ?";
         try (Connection conn = DBConnection.getConnection();

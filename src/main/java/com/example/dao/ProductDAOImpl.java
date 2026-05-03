@@ -11,7 +11,7 @@ import java.util.List;
 
 public class ProductDAOImpl implements ProductDAO {
 
-    private static final int PAGE_SIZE = 10;
+    private static final int PAGE_SIZE = 8;
 
     @Override
     public List<Product> getAll(int page) {

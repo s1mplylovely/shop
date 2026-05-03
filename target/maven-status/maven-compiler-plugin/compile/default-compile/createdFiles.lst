@@ -1,13 +1,17 @@
 com/example/beans/Product.class
 com/example/dao/CategoryDAO.class
+com/example/servlets/OrderServlet.class
 com/example/beans/CartItem.class
 com/example/dao/CartDAO.class
+com/example/servlets/ProductServlet.class
 com/example/beans/Base.class
 com/example/dao/OrderDAO.class
+com/example/servlets/AuthServlet.class
 com/example/dao/UserDAOImpl.class
 com/example/dao/CategoryDAOImpl.class
 com/example/dao/UserDAO.class
 com/example/beans/Order.class
+com/example/util/PasswordUtil.class
 com/example/dao/ProductDAOImpl.class
 com/example/dao/DBConnection.class
 com/example/dao/OrderDAOImpl.class
@@ -16,4 +20,5 @@ com/example/beans/OrderItem.class
 com/example/beans/User.class
 com/example/dao/ProductDAO.class
 com/example/dao/CartDAOImpl.class
+com/example/servlets/CartServlet.class
 com/example/beans/Category.class

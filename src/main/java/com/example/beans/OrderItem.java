@@ -5,7 +5,9 @@ public class OrderItem extends Base {
     private int productId;
     private int quantity;
     private double priceSnapshot;
-    // private Product product;
+
+    private String productName;
+    private String productImageUrl;
 
     public OrderItem() {
     }
@@ -42,11 +44,23 @@ public class OrderItem extends Base {
         this.priceSnapshot = priceSnapshot;
     }
 
-    // public Product getProduct() {
-    // return product;
-    // }
+    public String getProductName() {
+        return productName;
+    }
 
-    // public void setProduct(Product product) {
-    // this.product = product;
-    // }
+    public void setProductName(String productName) {
+        this.productName = productName;
+    }
+
+    public String getProductImageUrl() {
+        return productImageUrl;
+    }
+
+    public void setProductImageUrl(String productImageUrl) {
+        this.productImageUrl = productImageUrl;
+    }
+
+    public double getSubtotal() {
+        return priceSnapshot * quantity;
+    }
 }

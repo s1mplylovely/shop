@@ -15,7 +15,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.util.List;
 
-@WebServlet("/products/*")
+@WebServlet("/catalog/*")
 public class ProductServlet extends HttpServlet {
     private ProductDAO productDAO = new ProductDAOImpl();
     private CategoryDAO categoryDAO = new CategoryDAOImpl();
@@ -23,58 +23,85 @@ public class ProductServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        String action = req.getPathInfo();
-        if (action == null)
-            action = "";
+        String pathInfo = req.getPathInfo();
+        if (pathInfo == null) pathInfo = "";
 
-        int page = 1;
-        try {
-            String p = req.getParameter("page");
-            if (p != null)
-                page = Math.max(1, Integer.parseInt(p));
-        } catch (NumberFormatException e) {
-            page = 1;
-        }
-
-        switch (action) {
+        switch (pathInfo) {
             case "":
-                listProducts(req, resp, page);
+                showCatalog(req, resp);
                 break;
-            case "/category":
-                listProductsByCategory(req, resp, page);
-                break;
-            case "/details":
-                showProductDetails(req, resp);
+            case "/product":
+                showProduct(req, resp);
                 break;
             default:
                 resp.sendError(HttpServletResponse.SC_NOT_FOUND);
         }
     }
 
-    private void listProducts(HttpServletRequest req, HttpServletResponse resp, int page)
+    private void showCatalog(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        List<Product> products = productDAO.getAll(page);
+        int page = parsePage(req);
         List<Category> categories = categoryDAO.getAll();
+
+        String categoryIdParam = req.getParameter("categoryId");
+        List<Product> products;
+        int totalCount;
+
+        if (categoryIdParam != null && !categoryIdParam.isEmpty()) {
+            int categoryId;
+            try {
+                categoryId = Integer.parseInt(categoryIdParam);
+            } catch (NumberFormatException e) {
+                resp.sendError(HttpServletResponse.SC_BAD_REQUEST);
+                return;
+            }
+            products = productDAO.getByCategoryId(categoryId, page);
+            totalCount = productDAO.countByCategory(categoryId);
+        } else {
+            products = productDAO.getAll(page);
+            totalCount = productDAO.countAll();
+        }
+
+        int pageSize = productDAO.getPageSize();
+        int totalPages = (int) Math.ceil((double) totalCount / pageSize);
+
         req.setAttribute("products", products);
         req.setAttribute("categories", categories);
+        req.setAttribute("currentPage", page);
+        req.setAttribute("totalPages", totalPages);
         req.getRequestDispatcher("/catalog.jsp").forward(req, resp);
     }
 
-    private void listProductsByCategory(HttpServletRequest req, HttpServletResponse resp, int page)
+    private void showProduct(HttpServletRequest req, HttpServletResponse resp)
             throws ServletException, IOException {
-        int categoryId = Integer.parseInt(req.getParameter("categoryId"));
-        List<Product> products = productDAO.getByCategoryId(categoryId, page);
-        List<Category> categories = categoryDAO.getAll();
-        req.setAttribute("products", products);
-        req.setAttribute("categories", categories);
-        req.getRequestDispatcher("/catalog.jsp").forward(req, resp);
-    }
+        String idParam = req.getParameter("id");
+        if (idParam == null) {
+            resp.sendError(HttpServletResponse.SC_BAD_REQUEST);
+            return;
+        }
+        int productId;
+        try {
+            productId = Integer.parseInt(idParam);
+        } catch (NumberFormatException e) {
+            resp.sendError(HttpServletResponse.SC_BAD_REQUEST);
+            return;
+        }
 
-    private void showProductDetails(HttpServletRequest req, HttpServletResponse resp)
-            throws ServletException, IOException {
-        int productId = Integer.parseInt(req.getParameter("id"));
         Product product = productDAO.getById(productId);
+        if (product == null) {
+            resp.sendError(HttpServletResponse.SC_NOT_FOUND);
+            return;
+        }
+
         req.setAttribute("product", product);
-        req.getRequestDispatcher("/product-details.jsp").forward(req, resp);
+        req.getRequestDispatcher("/product.jsp").forward(req, resp);
+    }
+
+    private int parsePage(HttpServletRequest req) {
+        try {
+            String p = req.getParameter("page");
+            if (p != null) return Math.max(1, Integer.parseInt(p));
+        } catch (NumberFormatException ignored) {}
+        return 1;
     }
 }

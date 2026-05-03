@@ -76,3 +76,53 @@ CREATE TABLE IF NOT EXISTS order_items (
     FOREIGN KEY (order_id) REFERENCES orders(id) ON DELETE CASCADE,
     FOREIGN KEY (product_id) REFERENCES products(id) ON DELETE SET NULL
 );
+
+INSERT INTO categories (name) VALUES
+('Электроника'),
+('Одежда'),
+('Книги'),
+('Спорт'),
+('Дом'),
+('Здоровье');
+
+INSERT INTO products (name, description, price, stock_quantity, image_url) VALUES
+('Смартфон', 'Флагманский смартфон Samsung с AMOLED-дисплеем.',
+ 79999.00, 25, 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=500'),
+('Беспроводные наушники', 'Наушники с активным шумоподавлением.',
+ 9999.00, 40, 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=500'),
+('Ноутбук', 'Ноутбук с Intel Core i7.',
+94999.00, 12, 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=500'),
+('Кроссовки','Беговые кроссовки с амортизацией.',
+ 4999.00, 60, 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?w=500'),
+('Куртка', 'Осенняя куртка.',
+ 14999.00, 35, 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500'),
+('Джинсы Classic', 'Классические джинсы slim fit.',
+ 4999.00, 80, 'https://images.unsplash.com/photo-1542272604-787c3835535d?w=500'),
+('«Чистый код» — Роберт Мартин',
+ 'Книга о принципах написания чистого кода.',
+ 590.00, 50, 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500'),
+('«Мастер и Маргарита» — М. Булгаков', 'Классика отечественной литературы.',
+ 490.00, 70, 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500'),
+('Велосипед', 'Городской велосипед c алюминиевой рамой.',
+ 32999.00, 10, 'https://images.unsplash.com/photo-1485965120184-e220f721d03e?w=500'),
+('Робот-пылесос', 'Умный робот-пылесос.',
+ 24999.00, 8, 'https://images.unsplash.com/photo-1590164409291-450e859ccb87?w=500'),
+('Электрическая зубная щётка', 'Ультразвуковая щётка.',
+ 3999.00, 25, 'https://images.unsplash.com/photo-1520013573795-38516d2661e4?w=500');
+
+INSERT INTO products_categories (product_id, category_id)
+SELECT p.id, c.id FROM products p, categories c WHERE
+  (p.name = 'Смартфон' AND c.name = 'Электроника') OR
+  (p.name = 'Беспроводные наушники' AND c.name = 'Электроника') OR
+  (p.name = 'Ноутбук' AND c.name = 'Электроника') OR
+  (p.name = 'Кроссовки' AND c.name = 'Одежда') OR
+  (p.name = 'Кроссовки' AND c.name = 'Спорт') OR
+  (p.name = 'Куртка' AND c.name = 'Одежда') OR
+  (p.name = 'Джинсы Classic' AND c.name = 'Одежда') OR
+  (p.name = '«Чистый код» — Роберт Мартин' AND c.name = 'Книги') OR
+  (p.name = '«Мастер и Маргарита» — М. Булгаков' AND c.name = 'Книги') OR
+  (p.name = 'Велосипед' AND c.name = 'Спорт') OR
+  (p.name = 'Робот-пылесос' AND c.name = 'Дом') OR
+  (p.name = 'Робот-пылесос' AND c.name = 'Электроника') OR
+  (p.name = 'Электрическая зубная щётка' AND c.name = 'Здоровье') OR
+  (p.name = 'Электрическая зубная щётка' AND c.name = 'Электроника');

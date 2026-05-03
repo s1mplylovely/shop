@@ -69,5 +69,4 @@ public class Product extends Base {
     public void setCategories(List<Category> categories) {
         this.categories = categories;
     }
-
 }
